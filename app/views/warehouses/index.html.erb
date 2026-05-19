@@ -1,0 +1,65 @@
+<div class="page-header">
+  <div>
+    <h1>Warehouse Network</h1>
+    <p>Monitor Irish warehouse capacity, stock utilisation and bottlenecks.</p>
+  </div>
+
+  <div class="header-actions">
+    <%= link_to "Back", root_path, class: "btn light" %>
+    <% if current_user.admin? %>
+    <%= link_to "+ Add Warehouse", new_warehouse_path, class: "btn" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="warehouse-grid">
+  <% @warehouses.each do |warehouse| %>
+    <div class="warehouse-card">
+      <div class="warehouse-card-header">
+        <div>
+          <h2><%= warehouse.name %></h2>
+          <p><%= warehouse.city %>, Republic of Ireland</p>
+        </div>
+
+        <span class="warehouse-status <%= warehouse.stock_status.downcase %>">
+          <%= warehouse.stock_status %>
+        </span>
+      </div>
+
+      <div class="progress warehouse-progress">
+        <div style="width:<%= warehouse.utilisation_percentage %>%"></div>
+      </div>
+
+      <div class="warehouse-metrics">
+        <p><strong>Capacity:</strong> <%= warehouse.safe_current_stock %> / <%= warehouse.capacity %></p>
+        <p><strong>Utilisation:</strong> <%= warehouse.utilisation_percentage %>%</p>
+        <p><strong>Delayed Shipments:</strong> <%= warehouse.delayed_shipments_count %></p>
+        <p><strong>Available Capacity:</strong> <%= warehouse.available_capacity %> kg</p>
+        <p><strong>Recommendation:</strong> <%= warehouse.operational_recommendation %></p>
+      </div>
+
+      <div class="warehouse-actions">
+        <%= link_to "View", warehouse, class: "mini-btn" %>
+        <% if current_user.admin? %>
+        <%= link_to "Edit", edit_warehouse_path(warehouse), class: "mini-btn secondary" %>
+        <%= button_to "Delete", warehouse_path(warehouse),
+            method: :delete,
+            class: "mini-btn danger-btn",
+            form: { data: { turbo_confirm: "Deleting this warehouse will also delete its shipments. Are you sure?" } } %>
+     <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="pagination-box">
+  <% if @page > 1 %>
+    <%= link_to "← Previous", warehouses_path(page: @page - 1), class: "btn light" %>
+  <% end %>
+
+  <span class="page-count">Page <%= @page %> of <%= @total_pages %></span>
+
+  <% if @page < @total_pages %>
+    <%= link_to "Next →", warehouses_path(page: @page + 1), class: "btn" %>
+  <% end %>
+</div>

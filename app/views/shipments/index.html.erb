@@ -1,0 +1,66 @@
+<div class="page-header">
+  <div>
+    <h1>Shipment Operations</h1>
+    <p>Manage shipment movement, risk, SLA and delivery performance.</p>
+  </div>
+
+  <div class="header-actions">
+    <%= link_to "Back", root_path, class: "btn light" %>
+    <% if current_user.admin? || current_user.warehouse_manager? %>
+    <%= link_to "Add Shipment", new_shipment_path, class: "btn" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="page-card">
+  <table>
+    <thead>
+      <tr>
+        <th>Tracking</th>
+        <th>Route</th>
+        <th>Status</th>
+        <th>Progress</th>
+        <th>Risk</th>
+        <th>SLA</th>
+        <th>Warehouse</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @shipments.each do |shipment| %>
+        <tr>
+          <td><%= link_to shipment.tracking_number, shipment %></td>
+          <td><%= shipment.origin %> → <%= shipment.destination %></td>
+          <td><span class="pill"><%= shipment.status %></span></td>
+          <td>
+            <div class="progress"><div style="width:<%= shipment.progress_percentage %>%"></div></div>
+            <small><%= shipment.progress_percentage %>%</small>
+          </td>
+          <td><span class="risk <%= shipment.risk_level.downcase %>"><%= shipment.risk_level %></span></td>
+          <td><%= shipment.sla_status %></td>
+          <td><%= shipment.warehouse&.name %></td>
+          <td class="actions-cell">
+            <%= link_to "View", shipment, class: "mini-btn" %>
+            <%= link_to "Edit", edit_shipment_path(shipment), class: "mini-btn secondary" %>
+            <%= button_to "Delete", shipment_path(shipment),
+                method: :delete,
+                class: "mini-btn danger-btn",
+                form: { data: { turbo_confirm: "Are you sure you want to delete this shipment?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-box">
+  <% if @page > 1 %>
+    <%= link_to "← Previous", shipments_path(page: @page - 1), class: "btn light" %>
+  <% end %>
+
+  <span class="page-count">Page <%= @page %> of <%= @total_pages %></span>
+
+  <% if @page < @total_pages %>
+    <%= link_to "Next →", shipments_path(page: @page + 1), class: "btn" %>
+  <% end %>
+</div>
+</div>

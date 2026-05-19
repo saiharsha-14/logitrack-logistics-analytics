@@ -1,0 +1,107 @@
+<div class="hero">
+  <div>
+    <h1>Smart Logistics Intelligence Platform</h1>
+    <p>Real-time shipment tracking, warehouse intelligence, route scoring and delivery risk prediction.</p>
+  </div>
+  <%= link_to "Track Shipment", track_path, class: "hero-btn" %>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <span>Total Shipments</span>
+    <h2><%= @total_shipments %></h2>
+  </div>
+
+  <div class="card success">
+    <span>Delivered</span>
+    <h2><%= @delivered %></h2>
+  </div>
+
+  <div class="card warning">
+    <span>In Transit</span>
+    <h2><%= @in_transit %></h2>
+  </div>
+
+  <div class="card danger">
+    <span>Delayed</span>
+    <h2><%= @delayed %></h2>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2>Live Shipment Operations</h2>
+  <% if current_user.admin? || current_user.warehouse_manager? %>
+  <%= link_to "Add Shipment", new_shipment_path, class: "btn" %>
+  <% end %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tracking</th>
+      <th>Route</th>
+      <th>Status</th>
+      <th>Progress</th>
+      <th>Risk</th>
+      <th>SLA</th>
+      <th>Prediction</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @recent_shipments.each do |shipment| %>
+      <tr>
+        <td><%= link_to shipment.tracking_number, shipment %></td>
+        <td><%= shipment.origin %> → <%= shipment.destination %></td>
+        <td><span class="pill"><%= shipment.status %></span></td>
+        <td>
+          <div class="progress">
+            <div style="width:<%= shipment.progress_percentage %>%"></div>
+          </div>
+          <small><%= shipment.progress_percentage %>%</small>
+        </td>
+        <td><span class="risk <%= shipment.risk_level.downcase %>"><%= shipment.risk_level %></span></td>
+        <td><%= shipment.sla_status %></td>
+        <td><%= shipment.delivery_prediction %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div class="section-header">
+  <h2>Warehouse Intelligence</h2>
+  <% if current_user.admin? %>
+    <%= link_to "Add Warehouse", new_warehouse_path, class: "btn secondary" %>
+  <% end %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Warehouse</th>
+      <th>City</th>
+      <th>Utilisation</th>
+      <th>Delayed Shipments</th>
+      <th>Status</th>
+      <th>Recommendation</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @warehouses.each do |warehouse| %>
+      <tr>
+        <td><%= warehouse.name %></td>
+        <td><%= warehouse.city %></td>
+        <td>
+          <div class="progress">
+            <div style="width:<%= warehouse.utilisation_percentage %>%"></div>
+          </div>
+          <small><%= warehouse.utilisation_percentage %>%</small>
+        </td>
+        <td><%= warehouse.delayed_shipments_count %></td>
+        <td><span class="pill"><%= warehouse.stock_status %></span></td>
+        <td><%= warehouse.operational_recommendation %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

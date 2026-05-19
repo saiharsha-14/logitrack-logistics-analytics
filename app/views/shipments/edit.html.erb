@@ -1,0 +1,17 @@
+<div class="page-header">
+  <div>
+    <h1>Edit Shipment</h1>
+    <p>Update shipment route, status, SLA and operational information.</p>
+  </div>
+
+  <div class="header-actions">
+    <%= link_to "Show Shipment", @shipment, class: "btn" %>
+    <%= link_to "Back to Shipments", shipments_path, class: "btn light" %>
+    <%= button_to "Delete", shipment_path(@shipment),
+        method: :delete,
+        class: "btn danger-btn",
+        form: { data: { turbo_confirm: "Are you sure you want to delete this shipment?" } } %>
+  </div>
+</div>
+
+<%= render "form", shipment: @shipment %>

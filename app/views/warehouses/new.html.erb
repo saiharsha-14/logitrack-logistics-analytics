@@ -1,0 +1,15 @@
+<div class="page-header">
+  <div>
+  <% if current_user.admin? %>
+    <h1>Add Warehouse</h1>
+        <p>Create a warehouse hub within the Republic of Ireland logistics network.</p>
+    <% end %>
+    <% end %>
+  </div>
+
+  <div class="header-actions">
+    <%= link_to "← Back to Warehouses", warehouses_path, class: "btn light" %>
+  </div>
+</div>
+
+<%= render "form", warehouse: @warehouse %>

@@ -1,0 +1,50 @@
+<div class="detail-page">
+
+  <div class="detail-header">
+    <div>
+      <h1><%= @user.name %></h1>
+      <p>User access and role information.</p>
+    </div>
+
+    <span class="role-badge <%= @user.role.parameterize %>">
+      <%= @user.role.titleize %>
+    </span>
+  </div>
+
+  <div class="page-card">
+
+    <p><strong>Email:</strong> <%= @user.email %></p>
+
+    <p><strong>Role:</strong> <%= @user.role.titleize %></p>
+
+    <p>
+      <strong>Warehouse:</strong>
+      <%= @user.warehouse&.name || "All Warehouses" %>
+    </p>
+
+    <p>
+      <strong>Created:</strong>
+      <%= @user.created_at.strftime("%d %b %Y %I:%M %p") %>
+    </p>
+
+  </div>
+
+  <div class="detail-footer">
+    <%= link_to "Edit", edit_user_path(@user), class: "btn" %>
+
+    <% unless @user == current_user %>
+      <%= button_to "Delete",
+          user_path(@user),
+          method: :delete,
+          class: "btn danger-btn",
+          form: {
+            data: {
+              turbo_confirm: "Delete this user?"
+            }
+          } %>
+    <% end %>
+
+    <%= link_to "← Back", users_path, class: "btn light" %>
+  </div>
+
+</div>

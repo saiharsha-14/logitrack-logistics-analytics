@@ -1,0 +1,64 @@
+<h1>Shipment Tracking Result</h1>
+
+<% if @shipment.present? %>
+  <div class="tracking-result">
+    <div class="result-card">
+      <h2><%= @shipment.tracking_number %></h2>
+
+      <div class="progress large">
+        <div style="width:<%= @shipment.progress_percentage %>%"></div>
+      </div>
+
+      <p><strong>Status:</strong> <span class="pill"><%= @shipment.status %></span></p>
+      <p><strong>Route:</strong> <%= @shipment.origin %> → <%= @shipment.destination %></p>
+      <p><strong>Distance:</strong> <%= @shipment.distance_km %> km</p>
+      <p><strong>Weight:</strong> <%= @shipment.weight_kg %> kg</p>
+      <p><strong>Estimated Delivery:</strong> <%= @shipment.estimated_delivery&.strftime("%d %b %Y, %I:%M %p") %></p>
+      <p><strong>Delivered At:</strong> <%= @shipment.delivered_at&.strftime("%d %b %Y, %I:%M %p") || "Not delivered yet" %></p>
+      <p><strong>Warehouse:</strong> <%= @shipment.warehouse.name %></p>
+    </div>
+
+    <div class="result-card">
+      <h2>Risk Intelligence</h2>
+      <p><strong>Risk Score:</strong> <%= @shipment.risk_score %>/100</p>
+      <p><strong>Risk Level:</strong> <span class="risk <%= @shipment.risk_level.downcase %>"><%= @shipment.risk_level %></span></p>
+      <p><strong>SLA Status:</strong> <%= @shipment.sla_status %></p>
+      <p><strong>Prediction:</strong> <%= @shipment.delivery_prediction %></p>
+    </div>
+  </div>
+
+  <h2>Shipment Timeline</h2>
+
+  <div class="timeline">
+    <div class="timeline-item active">
+      <strong>Order Created</strong>
+      <p>Shipment registered in system.</p>
+    </div>
+
+    <div class="timeline-item <%= 'active' if ['In Transit', 'Delayed', 'Delivered'].include?(@shipment.status) %>">
+      <strong>In Transit</strong>
+      <p>Shipment is moving through logistics network.</p>
+    </div>
+
+    <div class="timeline-item <%= 'active danger-line' if @shipment.status == 'Delayed' %>">
+      <strong>Risk Check</strong>
+      <p><%= @shipment.delivery_prediction %></p>
+    </div>
+
+    <div class="timeline-item <%= 'active' if @shipment.status == 'Delivered' %>">
+      <strong>Delivered</strong>
+      <p>Shipment completed successfully.</p>
+    </div>
+  </div>
+
+<% else %>
+  <div class="result-card danger-box">
+    <h2>No Shipment Found</h2>
+    <p>No shipment exists with tracking number: <strong><%= @tracking_number %></strong></p>
+  </div>
+<% end %>
+
+<br>
+
+<%= link_to "Track Another Shipment", track_path, class: "btn" %>
+<%= link_to "Back to Dashboard", root_path, class: "btn dark" %>

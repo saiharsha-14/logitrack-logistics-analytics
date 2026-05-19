@@ -1,0 +1,72 @@
+<div class="page-card">
+  <%= form_with(model: shipment, class: "smart-form") do |form| %>
+    <% if shipment.errors.any? %>
+      <div class="error-box">
+        <h3><%= pluralize(shipment.errors.count, "error") %> prevented this shipment from saving:</h3>
+        <ul>
+          <% shipment.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <% if shipment.persisted? %>
+      <div class="form-group">
+        <%= form.label :tracking_number %>
+        <%= form.text_field :tracking_number, class: "input", readonly: true %>
+      </div>
+    <% else %>
+      <div class="info-box">
+        Tracking number will be generated automatically by the system.
+      </div>
+    <% end %>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <%= form.label :origin %>
+        <%= form.select :origin, Shipment::ROI_CITIES, { prompt: "Select origin city" }, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :destination %>
+        <%= form.select :destination, Shipment::ROI_CITIES, { prompt: "Select destination city" }, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :status %>
+        <%= form.select :status, Shipment::STATUSES, { prompt: "Select status" }, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :warehouse_id, "Warehouse" %>
+        <%= form.collection_select :warehouse_id, Warehouse.all, :id, :name, { prompt: "Select warehouse" }, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :weight_kg %>
+        <%= form.number_field :weight_kg, step: 0.1, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :distance_km %>
+        <%= form.number_field :distance_km, step: 0.1, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :estimated_delivery %>
+        <%= form.datetime_field :estimated_delivery, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :delivered_at %>
+        <%= form.datetime_field :delivered_at, class: "input" %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit class: "btn" %>
+      <%= link_to "Cancel", shipments_path, class: "btn light" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,102 @@
+<div class="page-header">
+  <div>
+    <h1>User Access Management</h1>
+    <p>
+      Manage admin, warehouse manager and viewer accounts
+      with role-based permissions.
+    </p>
+  </div>
+
+  <div class="header-actions">
+    <%= link_to "← Dashboard", root_path, class: "btn light" %>
+
+    <%= link_to "+ Create Login",
+        new_user_path,
+        class: "btn" %>
+  </div>
+</div>
+
+<div class="page-card">
+
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Warehouse Access</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+
+          <td>
+            <div class="table-user">
+              <div class="table-user-avatar">
+                <%= user.name.first.upcase %>
+              </div>
+
+              <div>
+                <strong><%= user.name %></strong>
+
+                <% if user == current_user %>
+                  <div class="current-user-tag">
+                    Current User
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <%= user.email %>
+          </td>
+
+          <td>
+            <span class="role-badge <%= user.role.parameterize %>">
+              <%= user.role.titleize %>
+            </span>
+          </td>
+
+          <td>
+            <%= user.warehouse&.name || "All Warehouses" %>
+          </td>
+
+          <td>
+            <%= user.created_at.strftime("%d %b %Y") %>
+          </td>
+
+          <td class="actions-cell">
+
+            <%= link_to "View",
+                user_path(user),
+                class: "mini-btn" %>
+
+            <%= link_to "Edit",
+                edit_user_path(user),
+                class: "mini-btn secondary" %>
+
+            <% unless user == current_user %>
+              <%= button_to "Delete",
+                  user_path(user),
+                  method: :delete,
+                  class: "mini-btn danger-btn",
+                  form: {
+                    data: {
+                      turbo_confirm: "Delete this user?"
+                    }
+                  } %>
+            <% end %>
+
+          </td>
+
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+</div>

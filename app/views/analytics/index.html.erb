@@ -1,0 +1,134 @@
+<h1>Operations Intelligence Dashboard</h1>
+<p class="subtitle">Business analytics for logistics performance, risk detection and data-driven decision making.</p>
+
+<div class="cards">
+  <div class="card">
+    <span>Delivery Success Rate</span>
+    <h2><%= @delivery_success_rate %>%</h2>
+  </div>
+
+  <div class="card danger">
+    <span>Delay Rate</span>
+    <h2><%= @delay_rate %>%</h2>
+  </div>
+
+  <div class="card warning">
+    <span>High Risk Shipments</span>
+    <h2><%= @high_risk_shipments.count %></h2>
+  </div>
+
+  <div class="card">
+    <span>Average Distance</span>
+    <h2><%= @avg_distance %> km</h2>
+  </div>
+</div>
+
+<h2>Data Engineering Pipeline Summary</h2>
+
+<div class="pipeline">
+  <div>Raw Shipment Data</div>
+  <div>→</div>
+  <div>Validation</div>
+  <div>→</div>
+  <div>Risk Scoring</div>
+  <div>→</div>
+  <div>Analytics Dashboard</div>
+</div>
+
+<h2>Operational Recommendations</h2>
+
+<div class="recommendations">
+  <% @recommendations.each do |rec| %>
+    <div class="recommendation">
+      <strong>Insight:</strong> <%= rec %>
+    </div>
+  <% end %>
+</div>
+
+<h2>High Risk Shipments</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tracking</th>
+      <th>Route</th>
+      <th>Distance</th>
+      <th>Weight</th>
+      <th>Risk Score</th>
+      <th>Risk Level</th>
+      <th>Prediction</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @high_risk_shipments.each do |shipment| %>
+      <tr>
+        <td><%= link_to shipment.tracking_number, shipment %></td>
+        <td><%= shipment.origin %> → <%= shipment.destination %></td>
+        <td><%= shipment.distance_km %> km</td>
+        <td><%= shipment.weight_kg %> kg</td>
+        <td><%= shipment.risk_score %>/100</td>
+        <td><span class="risk high"><%= shipment.risk_level %></span></td>
+        <td><%= shipment.delivery_prediction %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Warehouse Performance Analytics</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Warehouse</th>
+      <th>City</th>
+      <th>Capacity Used</th>
+      <th>Total Shipments</th>
+      <th>Delayed</th>
+      <th>Status</th>
+      <th>Business Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @warehouses.each do |warehouse| %>
+      <tr>
+        <td><%= warehouse.name %></td>
+        <td><%= warehouse.city %></td>
+        <td><%= warehouse.utilisation_percentage %>%</td>
+        <td><%= warehouse.shipments.count %></td>
+        <td><%= warehouse.delayed_shipments_count %></td>
+        <td><span class="pill"><%= warehouse.stock_status %></span></td>
+        <td><%= warehouse.operational_recommendation %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Route Intelligence</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Route</th>
+      <th>Shipment</th>
+      <th>Distance</th>
+      <th>Traffic</th>
+      <th>Fuel Cost</th>
+      <th>Efficiency Score</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @routes.each do |route| %>
+      <tr>
+        <td><%= route.route_name %></td>
+        <td><%= route.shipment.tracking_number %></td>
+        <td><%= route.distance_km %> km</td>
+        <td><%= route.traffic_level %></td>
+        <td>€<%= route.fuel_cost.round(2) %></td>
+        <td><strong><%= route.delivery_score %>/100</strong></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

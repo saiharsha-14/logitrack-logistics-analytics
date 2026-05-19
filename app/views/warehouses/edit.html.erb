@@ -1,0 +1,17 @@
+<div class="page-header">
+  <div>
+    <h1>Edit Warehouse</h1>
+    <p>Update warehouse capacity, location and operational information.</p>
+  </div>
+
+  <div class="header-actions">
+    <%= link_to "Show Warehouse", @warehouse, class: "btn" %>
+    <%= link_to "Back to Warehouses", warehouses_path, class: "btn light" %>
+    <%= button_to "Delete", warehouse_path(@warehouse),
+        method: :delete,
+        class: "btn danger-btn",
+        form: { data: { turbo_confirm: "Deleting this warehouse will also delete its shipments. Are you sure?" } } %>
+  </div>
+</div>
+
+<%= render "form", warehouse: @warehouse %>

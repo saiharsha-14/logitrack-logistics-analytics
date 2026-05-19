@@ -1,0 +1,12 @@
+<div class="page-header">
+  <div>
+    <h1>Create Shipment</h1>
+    <p>Tracking number is system-generated. Select ROI route, shipment status and warehouse.</p>
+  </div>
+
+  <div class="header-actions">
+    <%= link_to "← Back to Shipments", shipments_path, class: "btn light" %>
+  </div>
+</div>
+
+<%= render "form", shipment: @shipment %>

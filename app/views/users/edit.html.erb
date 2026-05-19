@@ -1,0 +1,73 @@
+<div class="page-header">
+  <div>
+    <h1>Edit User</h1>
+    <p>Update role access and account details.</p>
+  </div>
+
+  <%= link_to "← Back", users_path, class: "btn light" %>
+</div>
+
+<div class="page-card">
+  <%= form_with model: @user, class: "smart-form" do |form| %>
+
+    <% if @user.errors.any? %>
+      <div class="error-box">
+        <% @user.errors.full_messages.each do |message| %>
+          <p><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <%= form.label :name %>
+        <%= form.text_field :name, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :email %>
+        <%= form.email_field :email, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password %>
+        <%= form.password_field :password, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password_confirmation %>
+        <%= form.password_field :password_confirmation, class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :role %>
+        <%= form.select :role,
+            User::ROLES,
+            {},
+            class: "input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :warehouse_id, "Warehouse" %>
+
+        <%= form.collection_select :warehouse_id,
+            Warehouse.all,
+            :id,
+            :name,
+            { include_blank: "Not required for Admin/Viewer" },
+            class: "input" %>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Update User", class: "btn" %>
+
+      <%= link_to "Cancel",
+          users_path,
+          class: "btn light" %>
+    </div>
+
+  <% end %>
+</div>

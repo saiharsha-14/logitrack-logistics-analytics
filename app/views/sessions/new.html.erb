@@ -1,0 +1,49 @@
+<div class="clean-login-page">
+  <section class="login-brand-panel">
+    <div class="brand-content">
+      <h1>LogiTrack</h1>
+
+      <p>
+        Smart Logistics Analytics Platform for modern supply chain,
+        warehouse intelligence and delivery operations.
+      </p>
+
+      <div class="feature-list">
+        <div><span>🚚</span> Real-time shipment tracking</div>
+        <div><span>🛡️</span> Risk intelligence analytics</div>
+        <div><span>🏢</span> Warehouse utilisation monitoring</div>
+        <div><span>📍</span> Route optimisation insights</div>
+        <div><span>📊</span> Enterprise logistics dashboard</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="login-form-panel">
+    <div class="clean-login-card">
+      <h2>Welcome Back</h2>
+      <p>Login to continue to LogiTrack</p>
+
+      <% if flash[:alert] %>
+        <div class="error-box"><%= flash[:alert] %></div>
+      <% end %>
+
+      <%= form_with url: login_path, method: :post, data: { turbo: false } do %>
+        <div class="form-group">
+          <label>Email Address</label>
+          <%= email_field_tag :email, nil,
+              class: "login-input",
+              autocomplete: "off" %>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <%= password_field_tag :password, nil,
+              class: "login-input",
+              autocomplete: "new-password" %>
+        </div>
+
+        <%= submit_tag "Login", class: "login-submit" %>
+      <% end %>
+    </div>
+  </section>
+</div>

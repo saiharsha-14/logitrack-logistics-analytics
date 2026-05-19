@@ -1,0 +1,71 @@
+<div class="page-header">
+  <div>
+    <h1><%= @warehouse.name %></h1>
+    <p><%= @warehouse.city %>, Republic of Ireland</p>
+  </div>
+
+  <div class="header-actions">
+  <%= link_to "Back", warehouses_path, class: "btn light" %>
+   <% if current_user.admin? %>
+  <%= link_to "Edit", edit_warehouse_path(@warehouse), class: "btn" %>
+  <%= button_to "Delete", warehouse_path(@warehouse),
+      method: :delete,
+      class: "btn danger-btn",
+      form: { data: { turbo_confirm: "Deleting this warehouse will also delete its shipments. Are you sure?" } } %>
+  <% end %>
+  </div>
+</div>
+
+<div class="tracking-result">
+  <div class="result-card">
+    <h2>Warehouse Capacity</h2>
+
+    <div class="progress large">
+      <div style="width:<%= @warehouse.utilisation_percentage %>%"></div>
+    </div>
+
+    <p><strong>Capacity:</strong> <%= @warehouse.capacity %></p>
+    <p><strong>Available Capacity:</strong> <%= @warehouse.available_capacity %> kg</p>
+    <p><strong>Current Stock:</strong> <%= @warehouse.safe_current_stock %></p>
+    <p><strong>Utilisation:</strong> <%= @warehouse.utilisation_percentage %>%</p>
+    <p><strong>Status:</strong> <span class="pill"><%= @warehouse.stock_status %></span></p>
+  </div>
+
+  <div class="result-card">
+    <h2>Operational Insight</h2>
+
+    <p><strong>Total Shipments:</strong> <%= @warehouse.shipments.count %></p>
+    <p><strong>Delayed Shipments:</strong> <%= @warehouse.delayed_shipments_count %></p>
+    <p><strong>Latitude:</strong> <%= @warehouse.latitude %></p>
+    <p><strong>Longitude:</strong> <%= @warehouse.longitude %></p>
+    <p><strong>Recommendation:</strong> <%= @warehouse.operational_recommendation %></p>
+  </div>
+</div>
+
+<h2>Linked Shipments</h2>
+
+<div class="page-card">
+  <table>
+    <thead>
+      <tr>
+        <th>Tracking</th>
+        <th>Route</th>
+        <th>Status</th>
+        <th>Risk</th>
+        <th>SLA</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @warehouse.shipments.each do |shipment| %>
+        <tr>
+          <td><%= link_to shipment.tracking_number, shipment %></td>
+          <td><%= shipment.origin %> → <%= shipment.destination %></td>
+          <td><span class="pill"><%= shipment.status %></span></td>
+          <td><span class="risk <%= shipment.risk_level.downcase %>"><%= shipment.risk_level %></span></td>
+          <td><%= shipment.sla_status %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

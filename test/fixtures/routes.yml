@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  shipment: one
+  route_name: MyString
+  distance_km: 1.5
+  traffic_level: MyString
+  fuel_cost: 1.5
+  delivery_score: 1
+
+two:
+  shipment: two
+  route_name: MyString
+  distance_km: 1.5
+  traffic_level: MyString
+  fuel_cost: 1.5
+  delivery_score: 1
